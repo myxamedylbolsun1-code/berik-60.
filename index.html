@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>БЕРІК 60 ЖАС — Мерейтой Шақыруы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Marck+Script&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --emerald-dark: #041d15;
+      --emerald-mid: #083325;
+      --emerald-rich: #0c4734;
+      --champagne-1: #fff6d6;
+      --champagne-2: #f3d17c;
+      --champagne-3: #d6a343;
+      --champagne-4: #9e6d1c;
+      --cream-text: #f9f3e3;
+      --gold-border: rgba(243, 209, 124, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--cream-text);
+      background:
+        radial-gradient(circle at 50% 12%, rgba(214, 163, 67, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(12, 71, 52, 0.65), transparent 50%),
+        linear-gradient(160deg, var(--emerald-dark) 0%, var(--emerald-mid) 52%, #03150f 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Сәнді оюлы жиек және жарық сәулесі */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 12px;
+      border: 1px solid rgba(243, 209, 124, 0.22);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gold-text {
+      background: linear-gradient(
+        125deg,
+        #fff4cc 0%,
+        #f2cf78 24%,
+        #c89232 48%,
+        #fff0ba 72%,
+        #d49f3e 100%
+      );
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 6.5s ease-in-out infinite;
+      filter: drop-shadow(0 6px 22px rgba(214, 163, 67, 0.28))
+              drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+    }
+
+    @keyframes goldShimmer {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Кіру пердесі (Шақыруды ашу) */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at center, rgba(214, 163, 67, 0.18), transparent 60%),
+        linear-gradient(155deg, #031610 0%, #072c20 55%, #02100b 100%);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.9s;
+    }
+
+    #intro-curtain.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-card {
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+      padding: 48px 28px;
+      border: 1px solid var(--gold-border);
+      background: rgba(4, 24, 17, 0.78);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(214, 163, 67, 0.08);
+      border-radius: 20px;
+    }
+
+    .curtain-sub {
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne-2);
+      margin-bottom: 18px;
+    }
+
+    .curtain-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.1rem, 11vw, 5.8rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: 0.06em;
+      margin-bottom: 24px;
+    }
+
+    .open-btn {
+      margin-top: 10px;
+      padding: 18px 42px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #051d15;
+      background: linear-gradient(135deg, #fff2c2 0%, #e7bd62 50%, #c48d2d 100%);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 35px rgba(231, 189, 98, 0.42);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 42px rgba(243, 209, 124, 0.62);
+    }
+
+    /* Негізгі бет */
+    .main-wrapper {
+      position: relative;
+      z-index: 5;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 64px 22px 130px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .main-wrapper.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 16px 56px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .royal-tag {
+      display: inline-block;
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      color: var(--champagne-2);
+      margin-bottom: 10px;
+      text-shadow: 0 4px 18px rgba(214, 163, 67, 0.35);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4.2rem, 16vw, 8.6rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-age-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 14px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5.2rem, 20vw, 10.5rem);
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-jas {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 8vw, 4.6rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .centerpiece-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 7vw, 4.1rem);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    .ornament-divider {
+      width: 220px;
+      height: 2px;
+      margin: 22px auto;
+      background: linear-gradient(90deg, transparent, var(--champagne-2), transparent);
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 3.6vw, 2rem);
+      font-style: italic;
+      color: var(--champagne-1);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .section-card {
+      margin-top: 40px;
+      padding: 40px 26px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(12, 71, 52, 0.44), rgba(4, 23, 17, 0.78));
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 6vw, 3.3rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+
+    .invitation-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3.2vw, 1.8rem);
+      line-height: 1.75;
+      color: var(--cream-text);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .detail-box {
+      padding: 24px 18px;
+      border-radius: 16px;
+      background: rgba(3, 18, 13, 0.72);
+      border: 1px solid rgba(243, 209, 124, 0.25);
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne-2);
+      margin-bottom: 10px;
+    }
+
+    .detail-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.65rem, 4vw, 2.3rem);
+      font-weight: 700;
+    }
+
+    .song-note {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #e8d8ad;
+      opacity: 0.92;
+    }
+
+    /* Қалқымалы музыка ойнатқышы */
+    .floating-player {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(5, 29, 21, 0.92);
+      border: 1px solid var(--champagne-2);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 20px rgba(214, 163, 67, 0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    .player-meta {
+      display: flex;
+      flex-direction: column;
+      padding-left: 4px;
+      padding-right: 4px;
+      max-width: 170px;
+    }
+
+    .player-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--champagne-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-artist {
+      font-size: 0.68rem;
+      color: var(--champagne-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ctrl-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 209, 124, 0.5);
+      background: linear-gradient(145deg, #215744, #092c20);
+      color: var(--champagne-1);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      transform: scale(1.06);
+      background: linear-gradient(145deg, #d6a343, #9e6d1c);
+      color: #041d15;
+    }
+
+    .audio-status {
+      font-size: 0.8rem;
+      color: var(--champagne-2);
+      margin-top: 12px;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Басты аудиофайл: Сәкен Майғазиев — «Әке» (ake.mp3) -->
+  <audio id="bg-music" src="ake.mp3" loop preload="auto"></audio>
+
+  <!-- Алғашқы бет: ШАҚЫРУДЫ АШУ -->
+  <div id="intro-curtain">
+    <div class="curtain-card">
+      <div class="curtain-sub">Мерейтойлық Шақыру</div>
+      <div class="curtain-title gold-text">БЕРІК<br />60 ЖАС</div>
+      <div class="ornament-divider"></div>
+      <p class="hero-subtitle" style="margin-bottom: 28px;">
+        Сәкен Майғазиевтің «Әке» әні сүйемелдеуімен салтанатты шақыру кешіне қош келдіңіз
+      </p>
+      <button id="open-invitation-btn" class="open-btn" type="button">
+        ШАҚЫРУДЫ АШУ
+      </button>
+    </div>
+  </div>
+
+  <!-- Негізгі шақыру беті -->
+  <main id="main-content" class="main-wrapper">
+    <header class="hero">
+      <div class="royal-tag">Асқар тау әкеміздің мерейтойына арналған салтанатты кеш</div>
+      <h1 class="hero-name gold-text">БЕРІК</h1>
+
+      <div class="hero-age-row">
+        <span class="hero-number gold-text">60</span>
+        <span class="hero-jas gold-text">ЖАС</span>
+      </div>
+
+      <h2 class="centerpiece-title gold-text">БЕРІК 60 ЖАС</h2>
+      <div class="ornament-divider"></div>
+      <p class="hero-subtitle">
+        Өнегелі өмір жолы мен берекелі белестің алтын тойына арналған жүрекжарды шақыру
+      </p>
+    </header>
+
+    <section class="section-card">
+      <h2 class="section-heading gold-text">Құрметті ағайын-туыс, бауырлар және қадірлі қонақтар!</h2>
+      <p class="invitation-text">
+        Ардақты жан — <strong>БЕРІКТІҢ</strong> <strong>60 ЖАС</strong> мерейтойына арналған ақ дастарханымыздың
+        қадірлі қонағы болуға шын жүректен шақырамыз. Сіздердің ақ баталарыңыз бен ізгі тілектеріңіз
+        мерейтойымыздың шырайын асыра түсері сөзсіз.
+      </p>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-label">Күні</div>
+          <div class="detail-value gold-text">06.01.2027</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Уақыты</div>
+          <div class="detail-value gold-text">12:00</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Өтетін орны</div>
+          <div class="detail-value gold-text">Sabalak, Қызылорда</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-heading gold-text">Кештің Әуені — «Әке»</h2>
+      <p class="invitation-text">
+        Сәкен Майғазиевтің орындауындағы <strong>«Әке»</strong> әні шақыруды ашқан сәттен бастап
+        беттің төменгі бөлігіне дейін үздіксіз ойнап тұрады.
+      </p>
+      <p class="song-note">
+        Егер <code>ake.mp3</code> файлы әлі жүктелмесе, репозиторийдің түбіріне <code>ake.mp3</code> файлын жүктеңіз.
+      </p>
+      <div id="audio-status" class="audio-status"></div>
+    </section>
+  </main>
+
+  <!-- Бүкіл бет бойы бірге жүретін қалқымалы музыка ойнатқышы -->
+  <aside class="floating-player" aria-label="Музыка ойнатқышы">
+    <button id="play-pause-btn" class="ctrl-btn" type="button" title="Ойнату / Кідірту">▶</button>
+    <div class="player-meta">
+      <span class="player-title">Әке</span>
+      <span class="player-artist">Сәкен Майғазиев</span>
+    </div>
+    <button id="mute-btn" class="ctrl-btn" type="button" title="Дыбысты өшіру / Қосу">🔊</button>
+  </aside>
+
+  <script>
+    const openBtn = document.getElementById('open-invitation-btn');
+    const curtain = document.getElementById('intro-curtain');
+    const mainContent = document.getElementById('main-content');
+    const audio = document.getElementById('bg-music');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const muteBtn = document.getElementById('mute-btn');
+    const audioStatus = document.getElementById('audio-status');
+
+    function syncPlayerUI() {
+      const isPlaying = !audio.paused && !audio.ended;
+      playPauseBtn.textContent = isPlaying ? '❚❚' : '▶';
+      muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+    }
+
+    async function startMusic() {
+      try {
+        audio.muted = false;
+        await audio.play();
+        audioStatus.textContent = '«Әке» әні (Сәкен Майғазиев) ойнап тұр.';
+      } catch (err) {
+        audioStatus.textContent = 'Музыканы қосу үшін ойнатқыштағы ▶ түймесін басыңыз немесе ake.mp3 файлын тексеріңіз.';
+      }
+      syncPlayerUI();
+    }
+
+    openBtn.addEventListener('click', async () => {
+      curtain.classList.add('opened');
+      mainContent.classList.add('visible');
+      await startMusic();
+    });
+
+    playPauseBtn.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          audioStatus.textContent = '«Әке» әні (Сәкен Майғазиев) ойнап тұр.';
+        } catch (err) {
+          audioStatus.textContent = 'ake.mp3 файлы табылмады немесе браузер ойнатуға рұқсат бермеді.';
+        }
+      } else {
+        audio.pause();
+        audioStatus.textContent = 'Музыка уақытша кідіртілді.';
+      }
+      syncPlayerUI();
+    });
+
+    muteBtn.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      syncPlayerUI();
+    });
+
+    audio.addEventListener('play', syncPlayerUI);
+    audio.addEventListener('pause', syncPlayerUI);
+    audio.addEventListener('error', () => {
+      audioStatus.textContent = 'ake.mp3 файлы жүктелмеген. Репозиторийге ake.mp3 атауымен аудиофайлды салыңыз.';
+      syncPlayerUI();
+    });
+
+    syncPlayerUI();
+  </script>
+</body>
+</html>
