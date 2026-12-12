@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>БЕРІК — 60 Жас Мерейтой | Шақыру</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy-deep: #4A1023;
+      --burgundy-main: #641B32;
+      --burgundy-light: #7D2340;
+      --gold-champagne: #D4AF62;
+      --gold-light: #F3E0B5;
+      --gold-antique: #A8823A;
+      --gold-dark: #7A5B20;
+      --gold-glow: rgba(212, 175, 98, 0.35);
+      --gold-border: rgba(212, 175, 98, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--burgundy-main);
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: radial-gradient(circle at 50% 15%, #7B223E 0%, #641B32 45%, #460F20 100%);
+      color: var(--gold-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    body.envelope-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Ambient Damask / Silk Texture Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(212, 175, 98, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(212, 175, 98, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      background-position: 0 0, 22px 22px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating Golden Particles Canvas */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
