@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#D5E4CC" />
+  <title>Берік — 60 Жас Мерейтой</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #D5E4CC;
+      --bg-secondary: #E5EEDC;
+      --gold-primary: #D4AF62;
+      --gold-light: #F3DF9B;
+      --gold-mid: #C69B46;
+      --gold-dark: #9B742C;
+      --gold-deep: #7A581B;
+      --text-olive-gold: #6A5323;
+      --text-soft-gold: #84682E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 250, 232, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(229, 238, 220, 0.85) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(255, 248, 224, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, #D5E4CC 0%, #E5EEDC 50%, #D5E4CC 100%);
+      color: var(--text-olive-gold);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.envelope-locked {
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.25;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.35'/%3E%3C/svg%3E");
+    }
+
+    .ambient-glow {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 223, 155, 0.35) 0%, rgba(212, 175, 98, 0.08) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 10s ease-in-out infinite alternate;
+    }
+    .ambient-glow.top-left { top: -140px; left: -140px; }
+    .ambient-glow.bottom-right { bottom: -160px; right: -140px; animation-delay: -5s; }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 25px) scale(1.1); }
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .gold-foil {
+      background: linear-gradient(
+        135deg,
+        #8D6723 0%,
+        #C69B46 22%,
+        #F5E2A3 45%,
+        #D4AF62 55%,
+        #987129 78%,
+        #E6CA82 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #B48938;
+      filter: drop-shadow(0 1px 1px rgba(255, 252, 240, 0.65)) drop-shadow(0 3px 8px rgba(138, 102, 34, 0.22));
+      animation: goldShimmer 6s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* =========================================
+       ENVELOPE OPENING OVERLAY
+       ========================================= */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 45%, #E7F0DF 0%, #D5E4CC 65%, #C8D9BE 100%);
+      transition: opacity 0.95
