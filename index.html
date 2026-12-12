@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Берік — 60 жас мерейтойы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #f8faef 0%, transparent 55%),
+        linear-gradient(135deg, #eaf2e5, #d5e4cc, #f4f5e9);
+    color: #354c3b;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+.page {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: 25px 16px 50px;
+}
+.card {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 45px 25px;
+    border: 1px solid #c5a66a;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.68);
+    box-shadow: 0 15px 45px rgba(65,90,61,0.13);
+}
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(190,157,91,0.45);
+    border-radius: 19px;
+    pointer-events: none;
+}
+.ornament {
+    color: #b08b4c;
+    font-size: 27px;
+    letter-spacing: 8px;
+    margin: 12px 0;
+}
+.small-title {
+    font-size: 19px;
+    letter-spacing: 5px;
+    color: #71866a;
+    margin-top: 15px;
+}
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 12vw, 82px);
+    font-weight: 600;
+    letter-spacing: 7px;
+    margin-top: 12px;
+    background: linear-gradient(120deg, #987039, #dfc17a, #a47a39);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(100px, 25vw, 160px);
+    line-height: 1;
+    font-weight: 500;
+    background: linear-gradient(135deg, #a47b3d, #e5ca83, #9d7438);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 20px rgba(174,140,72,0.12);
+}
+.years {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    letter-spacing: 9px;
+    color: #637b5c;
+}
+.poem {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(23px, 5vw, 31px);
+    line-height: 1.55;
+    color: #566e50;
+    margin: 28px auto;
+    max-width: 560px;
+}
+.divider {
+    width: 120px;
+    height: 1px;
+    background: #c4a66b;
+    margin: 28px auto;
+}
+.invitation-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.6;
+    color: #98763f;
+    letter-spacing: 2px;
+}
+.invitation-text {
+    font-size: 25px;
+    line-height: 1.5;
+    margin: 18px auto;
+    max-width: 550px;
+    color: #435b45;
+}
+.highlight {
+    color: #a27c40;
+    font-weight: 700;
+}
+.date-box {
+    margin: 30px auto;
+    padding: 20px 12px;
+    max-width: 440px;
+    border-top: 1px solid #c9ae78;
+    border-bottom: 1px solid #c9ae78;
+}
+.date {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 6vw, 36px);
+    color: #98763f;
+    letter-spacing: 2px;
+}
+.time {
+    font-size: 25px;
+    color: #60785a;
+    margin-top: 8px;
+}
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: #98763f;
+    margin-bottom: 15px;
+}
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
+.count-item {
+    min-width: 75px;
+    padding: 12px 8px;
+    background: #edf3e8;
+    border: 1px solid #cdb783;
+    border-radius: 12px;
+}
+.count-item span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #9d7941;
+}
+.count-item small {
+    font-size: 16px;
+    color: #61765a;
+}
+.host {
+    font-family: 'Marck Script', cursive;
+    font-size: 35px;
+    color: #98763f;
+    line-height: 1.5;
+}
+.address {
+    font-size: 24px;
+    line-height: 1.5;
+    color: #526b50;
+    margin: 12px auto 20px;
+}
+.button {
+    display: inline-block;
+    padding: 13px 25px;
+    margin: 10px 5px;
+    border: 1px solid #b99b61;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #dce9d4, #f8f6e9);
+    color: #526849;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 700;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(95,120,83,0.18);
+}
+.final {
+    font-family: 'Marck Script', cursive;
+    font-size: 37px;
+    color: #98763f;
+    margin-top: 20px;
+}
+.music-button {
+    background: #e6eddf;
+}
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #dce9d4, #f7f5e9, #cbdcc2);
+    transition: opacity 1s, visibility 1s;
+}
+.opening-content {
+    max-width: 440px;
+    width: 100%;
+    padding: 45px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid #c5a66a;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(65,90,61,0.15);
+}
+.opening-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 37px;
+    color: #98763f;
+    margin-bottom: 12px;
+}
+.opening-content p {
+    font-family: 'Marck Script', cursive;
+    font-size: 27px;
+    color: #60785a;
+    margin-bottom: 25px;
+}
+#opening.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+.particle {
+    position: fixed;
+    top: -20px;
+    color: #b99b61;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+@media(max-width:480px) {
+    .card {
+        padding: 35px 17px;
+    }
+    .invitation-text {
+        font-size: 22px;
+    }
+    .poem {
+        font-size: 25px;
+    }
+    .count-item {
+        min-width: 65px;
+    }
+}
+</style>
+</head>
+<body>
+<div id="opening">
+    <div class="opening-content">
+        <div class="ornament">✦ ❦ ✦</div>
+        <h1>БЕРІК — 60 ЖАС</h1>
+        <p>Мерейтойымыздың қадірлі қонағы болыңыз!</p>
+        <button class="button" onclick="openInvitation()">ШАҚЫРУДЫ АШУ</button>
+        <div class="ornament">✦ ❦ ✦</div>
+    </div>
+</div>
+<audio id="music" loop>
+    <source src="akeme.mp3" type="audio/mpeg">
+</audio>
+<main class="page">
+    <section class="card">
+        <div class="ornament">✦ ❦ ✦</div>
+        <div class="small-title">МЕРЕЙТОЙҒА ШАҚЫРУ</div>
+        <h1 class="name">БЕРІК</h1>
+        <div class="number">60</div>
+        <div class="years">ЖАС</div>
+        <div class="ornament">❦</div>
+        <div class="poem">
+            Алпыс жастың ақ дастархан төрінде,<br>
+            Шаттық шалқып, ән тербелсін көңілде.<br>
+            Берік әкеміздің мерейлі тойында,<br>
+            Қош келіңіз, күтеміз ақ ниетпен төрімізде!
+        </div>
+        <div class="divider"></div>
+        <div class="invitation-title">
+            ҚҰРМЕТТІ АҒАЙЫН-ТУЫС,<br>
+            ҚҰДА-ЖЕКЖАТ!
+        </div>
+        <p class="invitation-text">
+            Сіздерді Берік әкеміздің 60 жас мерейтойына арналған
+            <span class="highlight">АҚ дастарханымыздың</span>
+            қадірлі қонағы болуға шақырамыз!
+        </p>
+        <div class="divider"></div>
+        <div class="date-box">
+            <div class="date">6 ҚАҢТАР 2027 ЖЫЛ</div>
+            <div class="time">Сағат 12:00-де</div>
+        </div>
+        <div class="section-title">МЕРЕЙТОЙҒА ҚАЛҒАН УАҚЫТ</div>
+        <div class="countdown">
+            <div class="count-item">
+                <span id="days">00</span>
+                <small>Күн</small>
+            </div>
+            <div class="count-item">
+                <span id="hours">00</span>
+                <small>Сағат</small>
+            </div>
+            <div class="count-item">
+                <span id="minutes">00</span>
+                <small>Минут</small>
+            </div>
+            <div class="count-item">
+                <span id="seconds">00</span>
+                <small>Секунд</small>
+            </div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-title">ТОЙ ИЕЛЕРІ</div>
+        <div class="host">
+            Берік – Хадиша<br>
+            ОТБАСЫ
+        </div>
+        <div class="divider"></div>
+        <div class="section-title">МЕРЕЙТОЙ МЕКЕНЖАЙЫ</div>
+        <div class="address">
+            Қызылорда қаласы,<br>
+            Сабалақ, Заря көшесі, 25
+        </div>
+        <a class="button"
+           href="https://www.google.com/maps/search/?api=1&query=Заря+25+Сабалак+Кызылорда"
+           target="_blank">
+           МЕКЕНЖАЙДЫ КАРТАДАН КӨРУ
+        </a>
+        <div class="divider"></div>
+        <div class="final">Сіздерді асыға күтеміз!</div>
+        <div class="ornament">✦ ❦ ✦</div>
+        <button class="button music-button" onclick="toggleMusic()">
+            ♫ ӘНДІ ҚОСУ / ТОҚТАТУ
+        </button>
+    </section>
+</main>
+<script>
+function openInvitation() {
+    document.getElementById("opening").classList.add("hide");
+    const music = document.getElementById("music");
+    music.play().catch(() => {});
+}
+function toggleMusic() {
+    const music = document.getElementById("music");
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+// 2027 жылғы 6 қаңтар, сағат 12:00 (Қазақстан уақыты)
+const targetDate = new Date("2027-01-06T07:00:00Z").getTime();
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+    if (distance <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+    }
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+// Алтын түсті ұсақ әшекейлер
+function createParticle() {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.textContent = Math.random() > 0.5 ? "✦" : "❋";
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.fontSize = (10 + Math.random() * 12) + "px";
+    particle.style.opacity = Math.random() * 0.6 + 0.2;
+    particle.style.animationDuration = (6 + Math.random() * 8) + "s";
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 14000);
+}
+setInterval(createParticle, 700);
+</script>
+</body>
+</html>
