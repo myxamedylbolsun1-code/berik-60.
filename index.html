@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#D5E4CC" />
+  <title>Берік — 60 Жас Мерейтой</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #D5E4CC;
+      --bg-secondary: #E5EEDC;
+      --gold-primary: #D4AF62;
+      --gold-dark: #9B742C;
+      --gold-deep: #7A581B;
+      --text-olive-gold: #6A5323;
+      --text-soft-gold: #84682E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 250, 232, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(229, 238, 220, 0.85) 0%, transparent 50%),
+        linear-gradient(180deg, #D5E4CC 0%, #E5EEDC 50%, #D5E4CC 100%);
+      color: var(--text-olive-gold);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    .gold-foil {
+      background: linear-gradient(135deg, #8D6723 0%, #C69B46 25%, #F5E2A3 48%, #D4AF62 60%, #987129 82%, #E6CA82 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #B48938;
+    }
+
+    /* ENVELOPE OVERLAY */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 45%, #E7F0DF 0%, #D5E4CC 65%, #C8D9BE 100%);
+      transition: opacity 0.7s ease;
+    }
+
+    #envelope-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1.4 / 1;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #E2ECD9 0%, #CEE0C3 100%);
+      border: 1.5px solid #D4AF62;
+      box-shadow: 0 22px 50px rgba(102, 122, 88, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .seal-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #F8E8B0 0%, #D4AF62 50%, #9B742C 100%);
+      border: 2px solid #F4E1A1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(133, 98, 32, 0.35);
+    }
+
+    .seal-badge span {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: #6B4D16;
+    }
+
+    .royal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 30px;
+      font-family: 'Cinzel', 'Playfair Display', serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #5A3F10;
+      background: linear-gradient(135deg, #F6E5AC 0%, #D4AF62 50%, #C49740 100%);
+      border: 1.5px solid #FFF2C6;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(145, 108, 38, 0.3);
+    }
+
+    .envelope-note {
+      margin-top: 20px;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--text-soft-gold);
+      text-align: center;
+    }
+
+    /* MUSIC BUTTON */
+    #music-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: none;
+    }
+
+    #music-bar.show {
+      display: block;
+    }
+
+    .music-toggle {
+      padding: 10px 16px;
+      border-radius: 40px;
+      background: rgba(235, 244, 228, 0.95);
+      border: 1.5px solid #D4AF62;
+      color: var(--gold-deep);
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(133, 102, 40, 0.2);
+    }
+
+    /* MAIN CONTENT */
+    #invitation-page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+      display: none;
+    }
+
+    #invitation-page.show {
+      display: block;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(235, 243, 228, 0.92) 0%, rgba(221, 235, 211, 0.94) 100%);
+      border: 1.5px solid rgba(212, 175, 98, 0.85);
+      border-radius: 26px;
+      padding: 40px 20px 48px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(105, 126, 92, 0.22);
+    }
+
+    .block {
+      margin-bottom: 34px;
+    }
+
+    .hero-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 8vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+    }
+
+    .hero-60 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(5.5rem, 22vw, 9rem);
+      font-weight: 900;
+      line-height: 1;
+      margin: 6px 0;
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 4.5vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+
+    .frame-box {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 18px;
+      border-radius: 20px;
+      background: rgba(236, 244, 229, 0.9);
+      border: 1.5px solid #D4AF62;
+    }
+
+    .label {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .poem {
+      font-size: clamp(1.2rem, 4vw, 1.48rem);
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--gold-deep);
+    }
+
+    .date-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 5vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .time-title {
+      font-size: clamp(1.25rem, 4.2vw, 1.6rem);
+      font-weight: 700;
+      color: var(--gold-deep);
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 480px;
+      margin: 12px auto 0;
+    }
+
+    .timer-cell {
+      padding: 14px 6px;
+      border-radius: 14px;
+      background: rgba(238, 245, 232, 0.95);
+      border: 1.5px solid #D4AF62;
+    }
+
+    .timer-num {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 5vw, 2.1rem);
+      font-weight: 800;
+    }
+
+    .timer-unit {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    .invite-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 4vw, 1.55rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .invite-text {
+      max-width: 520px;
+      margin: 0 auto 22px;
+      font-size: clamp(1.2rem, 4vw, 1.45rem);
+      line-height: 1.65;
+    }
+
+    .hosts-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 5vw, 1.95rem);
+      font-weight: 700;
+    }
+
+    .address-text {
+      font-size: clamp(1.25rem, 4.2vw, 1.55rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .closing-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.45rem, 5vw, 2rem);
+      font-weight: 700;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <div id="envelope-overlay">
+    <div class="envelope-box">
+      <div class="seal-badge"><span>60</span></div>
+      <button id="open-btn" class="royal-btn" type="button">ШАҚЫРУДЫ АШУ</button>
+    </div>
+    <p class="envelope-note">Салтанатты мерейтойға арнайы шақыру</p>
+  </div>
+
+  <div id="music-bar">
+    <button id="music-btn" class="music-toggle" type="button">ӘУЕН: ҚОСУЛЫ</button>
+  </div>
+
+  <audio id="bg-audio" loop preload="auto">
+    <source src="ake.mp3.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main id="invitation-page">
+    <article class="card">
+      <section class="block">
+        <h1 class="hero-name gold-foil">БЕРІК</h1>
+        <div class="hero-60 gold-foil">60</div>
+        <div class="hero-sub gold-foil">ЖАС МЕРЕЙТОЙ</div>
+      </section>
+
+      <section class="block">
+        <div class="frame-box">
+          <p class="poem">
+            Алпыс белес — абыройдың асқары,<br />
+            Ақ тілекпен нұрға толсын аспаны.<br />
+            Береке мен мерекеге ұласқан,<br />
+            Құтты болсын мерейтойдың дастаны!
+          </p>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="frame-box">
+          <div class="label">ТОЙ САЛТАНАТЫ</div>
+          <div class="date-title gold-foil">6 ҚАҢТАР 2027 ЖЫЛ</div>
+          <div class="time-title">Сағат 12:00-де</div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="label">МЕЙРАМҒА ДЕЙІН</div>
+        <div class="timer-grid">
+          <div class="timer-cell">
+            <span class="timer-num gold-foil" id="d-days">00</span>
+            <span class="timer-unit">КҮН</span>
+          </div>
+          <div class="timer-cell">
+            <span class="timer-num gold-foil" id="d-hours">00</span>
+            <span class="timer-unit">САҒАТ</span>
+          </div>
+          <div class="timer-cell">
+            <span class="timer-num gold-foil" id="d-mins">00</span>
+            <span class="timer-unit">МИНУТ</span>
+          </div>
+          <div class="timer-cell">
+            <span class="timer-num gold-foil" id="d-secs">00</span>
+            <span class="timer-unit">СЕКУНД</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="invite-heading gold-foil">Құрметті ағайын-туыс, бауырлар, құда-жекжат, дос-жарандар!</h2>
+        <p class="invite-text">
+          Сіздерді аяулы әке, ардақты жан Беріктің 60 жас мерейтойына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шын жүректен шақырамыз!
+        </p>
+        <div class="frame-box">
+          <div class="label">ТОЙ ИЕЛЕРІ</div>
+          <div class="hosts-name gold-foil">Берік – Хадиша</div>
+          <div style="font-size: 20px; font-style: italic; margin-top: 4px;">Отбасы</div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="frame-box">
+          <div class="label">МЕКЕНЖАЙЫ</div>
+          <p class="address-text">Сабалақ, Заря 25</p>
+          <a
+            href="https://2gis.kz/search/%D0%A1%D0%B0%D0%B1%D0%B0%D0%BB%D0%B0%D2%9B%20%D0%97%D0%B0%D1%80%D1%8F%2025"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="royal-btn"
+          >
+            КАРТАДАН КӨРУ
+          </a>
+        </div>
+      </section>
+
+      <section class="block" style="margin-bottom: 0;">
+        <p class="closing-text gold-foil">Төрге озып, төрлерімізді нұрландырыңыздар!</p>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('open-btn');
+      var overlay = document.getElementById('envelope-overlay');
+      var page = document.getElementById('invitation-page');
+      var musicBar = document.getElementById('music-bar');
+      var musicBtn = document.getElementById('music-btn');
+      var audio = document.getElementById('bg-audio');
+      var playing = false;
+
+      function setMusicState(state) {
+        playing = state;
+        musicBtn.textContent = state ? 'ӘУЕН: ҚОСУЛЫ' : 'ӘУЕН: ӨШІРУЛІ';
+      }
+
+      function playAudio() {
+        if (!audio) return;
+        audio.volume = 0.9;
+        var p = audio.play();
+        if (p && p.then) {
+          p.then(function () {
+            setMusicState(true);
+          }).catch(function () {
+            setMusicState(false);
+          });
+        } else {
+          setMusicState(true);
+        }
+      }
+
+      if (openBtn) {
+        openBtn.addEventListener('click', function () {
+          overlay.classList.add('hidden');
+          document.body.classList.remove('locked');
+          page.classList.add('show');
+          musicBar.classList.add('show');
+          window.scrollTo(0, 0);
+          playAudio();
+        });
+      }
+
+      if (musicBtn) {
+        musicBtn.addEventListener('click', function () {
+          if (playing) {
+            audio.pause();
+            setMusicState(false);
+          } else {
+            playAudio();
+          }
+        });
+      }
+
+      var target = new Date(2027, 0, 6, 12, 0, 0).getTime();
+      function pad(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function tick() {
+        var diff = target - Date.now();
+        if (diff < 0) diff = 0;
+        document.getElementById('d-days').textContent = pad(Math.floor(diff / 86400000));
+        document.getElementById('d-hours').textContent = pad(Math.floor((diff / 3600000) % 24));
+        document.getElementById('d-mins').textContent = pad(Math.floor((diff / 60000) % 60));
+        document.getElementById('d-secs').textContent = pad(Math.floor((diff / 1000) % 60));
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
